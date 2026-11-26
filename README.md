@@ -1,191 +1,221 @@
-# Kairo: Astro SaaS Template
+# irl.err
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPixels71%2Fkairo-astro&project-name=kairo-astro&repository-name=kairo-astro) [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Pixels71/kairo-astro)
+> **"There's probably a better way."**  
+> irl.err is where everyday frustrations, broken workflows, and software ideas meet practical engineering. We explore, design, and turn problems into working digital tools and platforms.
 
-**Live demo:** [kairo-astro.vercel.app](https://kairo-astro.vercel.app)
+A cinematic, motion-heavy digital studio and portfolio site built with **Astro 7**, **Tailwind CSS v4**, and **GSAP**.
 
-![Kairo theme preview](public/images/og-image.jpg)
-
-A cinematic, motion-heavy SaaS marketing template built with Astro, Tailwind CSS v4 and GSAP. It ships with a demo brand (Kairo, a fictional signal-intelligence product) so the preview looks real, and every word, link, number and image comes from data files you can edit without touching a component.
+---
 
 ## Highlights
 
-- **Home loader** with booting data modules, a drawing ring, a photo lens and an iris reveal. The ring then flies into the nav logo.
-- **Page transitions**: staggered columns with the destination name, on a normal multi-page site (no client router).
-- **Hero**: live canvas signal field that reacts to the cursor, a rotating customer slideshow and rolling NumberFlow metrics.
-- **Scroll stories**: a pinned three-act product story, a tabbed 3D card deck, a horizontal case-study pan and a draggable 3D testimonial ring.
-- **Micro-interactions** everywhere: text roll links, magnetic buttons, an interactive signal line, a cursor-following view chip and a footer wordmark that lifts toward the cursor.
-- **Accessible by default**: one shared reduced-motion switch, focus states, keyboard support on sliders, toggles and accordions, and semantic markup.
-- **SEO ready**: per-page titles, descriptions, canonical URLs and generated Open Graph images.
+- **Interactive Canvas & Hero**: Live interactive particle/signal canvas reacting to cursor position, rolling metrics with NumberFlow, and animated headlines.
+- **Cinematic Motion & Transitions**: Smooth Lenis scrolling, GSAP ScrollTrigger timelines, staggered column page transitions, text-roll hover effects, and magnetic buttons.
+- **Interactive Home Loader**: Booting data modules, drawn rings, photo lens shutter animation, and iris reveal transitioning into the navigation wordmark.
+- **Client Stories (`/customers`)**: In-depth case studies with industry filtering, operational metrics, challenges, and architectural outcomes (e.g., Apna Healer, Bivvo, Dev Masters, Navotix, Xploroo).
+- **Projects Showcase (`/projects`)**: Categorized technical builds, experiments, and tools with live external project links and detail views.
+- **Lead Capture with Discord Webhook**: Interactive demo and workspace inquiry form on `/pricing` that streams real-time formatted embeds directly to a Discord webhook.
+- **Responsive & Accessible**: Complete reduced-motion mode fallback, keyboard navigation support across all controls, semantic HTML, and responsive typography.
+- **SEO Ready**: Dynamic Open Graph preview cards, per-page meta tags, canonical URLs, and automated OG image generator scripts.
 
-## Pages
+---
 
-| Route               | What it is                                    |
-| ------------------- | --------------------------------------------- |
-| `/`                 | Home                                          |
-| `/customers`        | Customer stories with filters                 |
-| `/customers/[slug]` | Story detail (from Markdown)                  |
-| `/pricing`          | Plans, comparison table, FAQ and a sales form |
-| `/journal`          | Blog index with a cursor-follow preview list  |
-| `/journal/[slug]`   | Article detail (from Markdown)                |
-| `/about`            | Story, timeline, values, team and open roles  |
-| `/404`              | Not found page                                |
+## Pages & Routes
 
-## Tech stack
+| Route               | Description                                                                  |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `/`                 | **Home**: Hero canvas, manifesto, capabilities, how-it-works, and proof      |
+| `/customers`        | **Customer Stories**: Case studies filtered by industry                     |
+| `/customers/[slug]` | **Case Study Detail**: Problem breakdown, solutions delivered, and metrics   |
+| `/projects`         | **Projects**: Showcase of custom apps, platforms, and experiments           |
+| `/projects/[slug]`  | **Project Detail**: Technical story, author, read time, and live site link   |
+| `/pricing`          | **Pricing & Sales**: Tier plans, comparison matrix, FAQ, and lead intake form |
+| `/about`            | **About**: Philosophy, delivery milestones, team, values, and open roles    |
+| `/404`              | **Not Found**: Interactive 404 page                                          |
 
-Astro 7, Tailwind CSS 4, GSAP 3 (ScrollTrigger, SplitText, Flip), Lenis smooth scroll, NumberFlow, Phosphor icons and TypeScript. Bun is used in the examples, but npm, pnpm and yarn work too.
+*(Note: Legacy `/journal` and `/journal/[slug]` paths automatically redirect to `/projects`)*
 
-## Quick start
+---
+
+## Tech Stack
+
+- **Framework**: [Astro 7](https://astro.build) (Content Layer, Static Output)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com) & Vite
+- **Animations**: [GSAP 3](https://gsap.com) (ScrollTrigger, SplitText, Flip)
+- **Smooth Scroll**: [Lenis](https://lenis.darkroom.engineering)
+- **Data & Numbers**: [NumberFlow](https://number-flow.barvian.me)
+- **Icons**: [Phosphor Icons](https://phosphoricons.com)
+- **Language**: TypeScript
+
+---
+
+## Quick Start
+
+### 1. Install dependencies
 
 ```bash
-bun install
-bun run dev
+npm install
+# or: bun install / pnpm install
 ```
 
-Open `http://localhost:4321`.
+### 2. Run the development server
 
-| Command           | Action                              |
-| ----------------- | ----------------------------------- |
-| `bun run dev`     | Start the dev server                |
-| `bun run build`   | Build the static site into `dist/`  |
-| `bun run preview` | Preview the production build        |
-| `bun run check`   | Type-check `.astro` and `.ts` files |
-| `bun run format`  | Format with Prettier                |
-
-## Project structure
-
-There is no `src/` folder. The project root is the source directory and `@/` points to it.
-
-```
-assets/images/         Photos used by the site (optimised by astro:assets)
-public/                Favicon, logo and Open Graph images (served as-is)
-pages/                 Routes. Each page only composes sections.
-layouts/layout.astro   HTML shell: meta tags, loader, transition, navbar, footer
-components/
-  home/ customers/ customers-details/ journal/ journal-details/ pricing/ about/
-                       One section per file, grouped by page
-  shared/              Layout parts (navbar, menu, footer, loader), UI parts and icons
-  animation/           main.ts boots every behaviour in animation/init/*.ts
-data/                  All content: site config, copy, lists, Markdown collections
-interface/index.ts     Shared TypeScript types
-scripts/og/            Open Graph image generator
-styles/                Design tokens, typography and shared CSS
-utils/                 Small helpers
-content.config.ts      Schemas for the customers and journal collections
+```bash
+npm run dev
 ```
 
-## Make it yours
+Open [http://localhost:4321](http://localhost:4321) in your browser.
 
-### 1. Brand
+### 3. Available scripts
 
-Edit `data/site.ts`. This is the only file you need for a basic rebrand.
+| Command           | Action                                                        |
+| ----------------- | ------------------------------------------------------------- |
+| `npm run dev`     | Starts the local development server                           |
+| `npm run build`   | Builds the static site for production into `dist/`            |
+| `npm run preview` | Starts a local server to preview the production build         |
+| `npm run check`   | Runs Astro and TypeScript type checks across all files        |
+| `npm run format`  | Formats files using Prettier                                  |
+
+---
+
+## Project Structure
+
+```
+├── assets/images/       # Source imagery optimized by astro:assets
+├── components/          # Astro UI components organized by route
+│   ├── animation/       # GSAP motion controllers & form listeners (init/*.ts)
+│   ├── home/            # Home page sections (hero, manifesto, story, etc.)
+│   ├── customers/       # Customer list and card components
+│   ├── customers-details/ # Story header, metrics, and case body
+│   ├── journal/         # Project listing and filter bar
+│   ├── journal-details/ # Project details, author info, live links
+│   ├── pricing/         # Pricing tables, comparison, and sales form
+│   ├── about/           # About hero, timeline, team, and roles
+│   └── shared/          # Navigation, menu, footer, icons, and page hero
+├── data/                # Data files and Content Collections
+│   ├── customers/*.md   # Case study Markdown files
+│   ├── journal/*.md     # Project showcase Markdown files
+│   ├── pages.ts         # Page hero copy, titles, meta descriptions
+│   ├── site.ts          # Core site configuration (brand, accent, socials)
+│   ├── navbar.ts        # Top navigation & route labels
+│   ├── footer.ts        # Footer navigation links & copy
+│   └── ...              # Pricing, logos, testimonials, and steps data
+├── pages/               # Astro file-based routing
+├── public/              # Static assets (favicons, fonts, OG images)
+├── content.config.ts    # Zod schemas for content collections
+└── astro.config.ts      # Astro configuration (fonts, Tailwind, Vite)
+```
+
+---
+
+## Configuration & Content Management
+
+### 1. Brand & General Settings
+
+Edit [`data/site.ts`](file:///c:/Users/Asus/Desktop/Projects/port-folio/irl.err/data/site.ts):
 
 ```ts
-export const site = {
-  name: 'Kairo', // logo, footer wordmark, page titles
-  legalName: 'Kairo Labs, Inc.', // footer copyright
-  url: 'https://your-domain.com', // canonical URLs and OG images
-  title: 'Kairo - Know the moment before it passes',
-  description: 'Default meta description',
-  email: 'hello@kairo.app',
-  careersEmail: 'careers@kairo.app',
-  accent: '#ff5b1f', // the one accent colour used everywhere
+export const site: SiteConfig = {
+  name: 'irl.err',
+  legalName: 'irl.err',
+  url: 'https://irl-err.vercel.app',
+  title: "irl.err - There's probably a better way",
+  description: 'irl.err turns everyday frustrations and workflows into working tools.',
+  accent: '#7b2cbf', // Primary brand accent color
   cta: {
     primary: { label: 'Start free', href: '/pricing#sales' },
     secondary: { label: 'Book a demo', href: '/pricing?intent=demo#sales' },
   },
-  socials: [/* label, href, icon: 'x' | 'linkedin' | 'github' */],
+  socials: [
+    { label: 'X', href: 'https://x.com', icon: 'x' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com', icon: 'linkedin' },
+    { label: 'GitHub', href: 'https://github.com', icon: 'github' },
+  ],
 };
 ```
 
-The navbar logo, the footer wordmark (it resizes to fit any name length), the page transition label, every page title and both call-to-action buttons read from here.
+### 2. Customer Case Studies
 
-### 2. Colours
+Markdown files live in [`data/customers/*.md`](file:///c:/Users/Asus/Desktop/Projects/port-folio/irl.err/data/customers/). Each file supports:
 
-- The accent colour is set in `data/site.ts` and applied at runtime, so changing it there is enough.
-- The rest of the palette (backgrounds, text and lines) lives in `styles/variables.css` as Tailwind theme tokens such as `--color-ink` and `--color-bone`.
-- The favicon is `public/favicon.svg`. Update its two colours to match.
-
-### 3. Fonts
-
-Fonts are loaded with Astro's built-in font API in `astro.config.ts` (Cabinet Grotesk and General Sans from Fontshare, JetBrains Mono from Google). To swap a font, change its `name` and `provider` there. The CSS variable names stay the same, so nothing else needs to change.
-
-### 4. Copy
-
-| File              | What it controls                                                                                                                   |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `data/home.ts`    | Hero, logo strip label, manifesto, product story, capabilities, how-it-works title, stories intro, testimonials title, closing CTA |
-| `data/hero.ts`    | Hero slideshow slides and the floating portrait                                                                                    |
-| `data/loader.ts`  | Loader module names, counts, status words, captions and photos                                                                     |
-| `data/steps.ts`   | The three how-it-works cards and the brief preview                                                                                 |
-| `data/proof.ts`   | Testimonials and their result metrics                                                                                              |
-| `data/logos.ts`   | Customer logo strip and integration icons                                                                                          |
-| `data/pricing.ts` | Plans, comparison table and FAQ                                                                                                    |
-| `data/pages.ts`   | Page heroes, meta descriptions and labels for customers, story, pricing, journal, about and 404                                    |
-| `data/about.ts`   | Timeline, values, team and open roles                                                                                              |
-| `data/navbar.ts`  | Navigation links and page transition labels                                                                                        |
-| `data/footer.ts`  | Footer link groups, newsletter copy and legal line                                                                                 |
-
-### 5. Customer stories and journal posts
-
-Both are Markdown collections. Add, edit or delete files and the list pages, detail pages, filters and "next" links update automatically.
-
-- `data/customers/*.md` fields: `order`, `client`, `industry`, `title`, `summary`, `cover`, `gallery` (two images), `year`, `team`, `results` (three items with `value` and `label`) and `quote`.
-- `data/journal/*.md` fields: `title`, `excerpt`, `category`, `date`, `readTime`, `cover`, `author` (`name`, `role`, `image`) and `featured` (optional).
-
-The schemas are in `content.config.ts`. Values like `-34%`, `$1.3M` or `5 days` roll in with NumberFlow automatically.
-
-### 6. Images
-
-Put photos in `assets/images/` and reference them as `/images/your-file.jpg` in data files or front matter. Astro optimises them into responsive WebP at build time. Roughly 2000px wide is plenty for full-bleed images and 1400px for portraits and cards.
-
-The demo photos come from [Lummi](https://www.lummi.ai/license) and are **not covered by the MIT License**. Lummi's licence allows free personal and commercial use, including in templates, without attribution, but you may not resell the photos on their own or bundle them into a stock image site or competing service. Swap in your own images whenever you like.
-
-### 7. Logos and integrations
-
-`data/logos.ts` uses neutral placeholder marks (`components/shared/icons/logo-mark.astro`) and generic Phosphor icons for integrations. To show real customer logos, add the SVGs you have permission to use and swap `LogoMark` for an `<img>` in `components/home/logos.astro`.
-
-### 8. Forms
-
-The newsletter and sales forms are front-end only. They validate input, show loading, success and error states, and then simulate a response. To make them live, replace the `setTimeout` in `components/animation/init/newsletter.ts` and `components/animation/init/sales-form.ts` with a `fetch` to your form service (Formspree, Basin, a serverless function or your own API).
-
-### 9. Motion
-
-Each behaviour lives in its own file in `components/animation/init/` and is loaded automatically by `components/animation/main.ts`.
-
-- **Reduced motion**: visitors with "reduce motion" turned on get a static, fully readable site. Nothing extra to configure.
-- **Turn off the home loader**: remove the `preloader` prop from `<Layout preloader>` in `pages/index.astro`.
-- **Turn off page transitions**: delete `components/animation/init/transition.ts`.
-- **Hidden start states** for animated elements are defined inline in `layouts/layout.astro` to avoid any flash of content.
-
-### 10. SEO and Open Graph images
-
-Each page passes its own `title`, `description` and `image` to the layout. Share images live in `public/images/og/`. After changing your brand or content, regenerate them all (needs Chrome or Edge installed):
-
-```bash
-node scripts/og/generate-all.mjs --force
+```yaml
+---
+order: 1
+client: Apna Healer
+industry: Web app
+title: Apna Healer needed more than a website. It needed an entire system.
+summary: Built an integrated platform connecting bookings, therapists, and matchmaking.
+cover: /images/apna-healer.png
+gallery: [/images/gallery-street.jpg, /images/gallery-corridor.jpg]
+year: 'July 2026'
+team: 'Platform development, 2 months'
+results:
+  - value: 'Fewer'
+    label: 'manual booking errors'
+  - value: '100%'
+    label: 'scheduled slot allocation'
+  - value: 'Less'
+    label: 'administrative effort'
+quote:
+  text: 'The platform brought our entire workflow together.'
+  name: 'Ines Okafor'
+  role: 'VP Customer Success'
+---
 ```
 
-It reads the brand name and accent from `data/site.ts`; the page copy for each image is at the top of `scripts/og/generate-all.mjs`. The layout it renders is `scripts/og/og-template.html`.
+### 3. Projects
+
+Markdown files live in [`data/journal/*.md`](file:///c:/Users/Asus/Desktop/Projects/port-folio/irl.err/data/journal/). Each file supports an optional `link` field for the live application:
+
+```yaml
+---
+title: Apna Healer
+excerpt: How Apna Healer brought therapist matchmaking, booking, and automated scheduling together.
+category: Product
+link: https://apna-healer.onrender.com/
+date: '2026-07-11'
+readTime: 4 min read
+cover: /images/apna-healer.png
+author:
+  name: Shubhanshu Nayak
+  role: Software Developer
+  image: /images/team-jonas.jpg
+featured: true
+---
+```
+
+### 4. Sales Inquiry Form & Discord Webhook
+
+The sales form in [`components/pricing/sales-form.astro`](file:///c:/Users/Asus/Desktop/Projects/port-folio/irl.err/components/pricing/sales-form.astro) posts submissions directly to Discord via [`components/animation/init/sales-form.ts`](file:///c:/Users/Asus/Desktop/Projects/port-folio/irl.err/components/animation/init/sales-form.ts).
+
+You can configure or override the Discord webhook URL in your `.env` file:
+
+```env
+PUBLIC_DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/YOUR_WEBHOOK_ID/YOUR_WEBHOOK_TOKEN"
+```
+
+When submitted, it posts a rich embed containing the applicant's name, email, company, team size, intent (Demo vs. Free), and optional project message.
+
+---
 
 ## Deployment
 
-`bun run build` outputs a fully static site in `dist/`. Deploy it to any static host, for example Cloudflare Pages, Netlify, Vercel or GitHub Pages. Set `url` in `data/site.ts` to your production domain first so canonical URLs and share images are correct.
+The project builds to standard static HTML/CSS/JS in `dist/`.
 
-## Browser support
+```bash
+npm run build
+```
 
-Current versions of Chrome, Edge, Firefox and Safari. Effects degrade gracefully: where a feature is missing, the content still shows.
+Deploy the `dist/` directory directly to any static hosting provider:
+- **Vercel**
+- **Netlify**
+- **Cloudflare Pages**
+- **GitHub Pages**
+
+*Ensure `site.url` in [`data/site.ts`](file:///c:/Users/Asus/Desktop/Projects/port-folio/irl.err/data/site.ts) matches your production domain for correct canonical URLs and Open Graph tags.*
+
+---
 
 ## License
 
-The source code is released under the [MIT License](LICENSE). The demo photos and fonts are third-party content with their own terms and are **not** covered by the MIT License. See [LICENSE](LICENSE) for details.
-
-## Credits
-
-- [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), [Lenis](https://lenis.darkroom.engineering), [NumberFlow](https://number-flow.barvian.me) and [Phosphor Icons](https://phosphoricons.com): MIT.
-- [GSAP](https://gsap.com) including ScrollTrigger, SplitText and Flip: free under the GSAP standard licence.
-- Cabinet Grotesk and General Sans by the Indian Type Foundry via [Fontshare](https://www.fontshare.com): ITF Free Font License, downloaded at build time (no font files in this repository).
-- JetBrains Mono: SIL Open Font License.
-- Demo photography: [Lummi](https://www.lummi.ai/license) licence (not MIT).
-# irl.err
-# irl.err
+MIT License. See [LICENSE](LICENSE) for details.
